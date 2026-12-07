@@ -5,8 +5,8 @@
 const VAT_START_DATE = new Date(2027, 6, 1, 0, 0, 0);
 
 const DEFAULTS = {
-    hours: "0",
-    minutes: "0",
+    hours: "1",
+    minutes: "1",
     powerW: "200",
     electricityPrice: "4.32",
     operatorRateUsd: "2",
@@ -15,6 +15,8 @@ const DEFAULTS = {
     extraServices: "0",
     markup: "0"
 };
+
+const DEFAULT_COLOR = { name: "PETG [black]", weight: 150, price: 490 };
 
 const hoursInput = document.getElementById('hoursInput');
 const minutesInput = document.getElementById('minutesInput');
@@ -368,6 +370,7 @@ function calculate() {
         timeStr = `${mins} хв (${totalHours.toFixed(2)} год)`;
     }
 
+    // Повний чек
     let operatorReceipt = `--- РОЗРАХУНОК ВАРТОСТІ 3D-ДРУКУ ---\n`;
     operatorReceipt += `⏱ Час друку: ${timeStr}\n`;
     operatorReceipt += `⚡ Електроенергія: ${energyKwh.toFixed(2)} кВт·год х ${electricityPrice.toFixed(2)} грн/кВт·год = ${energyCost.toFixed(2)} грн\n`;
@@ -393,8 +396,12 @@ function calculate() {
     operatorReceipt += `-----------------------------------\n`;
     operatorReceipt += `💰 ЗАГАЛОМ ДО СПЛАТИ: ${Math.round(grandTotal)} грн`;
 
+    // Скорочений чек
     let clientReceipt = `--- РОЗРАХУНОК ВАРТОСТІ 3D-ДРУКУ ---\n`;
     clientReceipt += `⏱ Час друку: ${timeStr}\n`;
+    colorsData.forEach((col) => {
+        clientReceipt += `🧵 Матеріал [${col.name}]: ${col.weight} г\n`;
+    });
     clientReceipt += `-----------------------------------\n`;
     clientReceipt += `💰 ЗАГАЛОМ ДО СПЛАТИ: ${Math.round(grandTotal)} грн`;
 
@@ -423,7 +430,7 @@ function resetToDefaults() {
     updateReceiptModeUI();
 
     colorsContainer.innerHTML = "";
-    createColorRow("", 0, 0);
+    createColorRow(DEFAULT_COLOR.name, DEFAULT_COLOR.weight, DEFAULT_COLOR.price);
 
     extraServicesInput.value = DEFAULTS.extraServices;
     markupInput.value = DEFAULTS.markup;
