@@ -16,7 +16,6 @@ const DEFAULTS = {
     markup: "0"
 };
 
-// DOM Elements
 const hoursInput = document.getElementById('hoursInput');
 const minutesInput = document.getElementById('minutesInput');
 
@@ -38,7 +37,6 @@ const markupInput = document.getElementById('markupInput');
 const vatCheckbox = document.getElementById('vatCheckbox');
 const vatLabel = document.getElementById('vatLabel');
 
-// Output DOM Elements
 const hourlyEnergyCalc = document.getElementById('hourlyEnergyCalc');
 const hourlyOperatorCalc = document.getElementById('hourlyOperatorCalc');
 const hourlyDepreciationCalc = document.getElementById('hourlyDepreciationCalc');
@@ -66,20 +64,16 @@ const resetBtn = document.getElementById('resetBtn');
 const receiptModeOperator = document.getElementById('receiptModeOperator');
 const receiptModeClient = document.getElementById('receiptModeClient');
 
-// Змінна стану режима курсу ('manual' або 'nbu')
 let currentRateMode = 'nbu';
 
-// Змінна стану режиму чека ('operator' або 'client')
 let currentReceiptMode = 'operator';
 let lastOperatorReceipt = "";
 let lastClientReceipt = "";
 
-// Чи настав момент, коли ПДВ 20% можна застосовувати
 function isVatAvailable() {
     return Date.now() >= VAT_START_DATE.getTime();
 }
 
-// Setup VAT Checkbox state based on the law's effective date
 function setupVatState() {
     if (!vatCheckbox || !vatLabel) return;
 
@@ -101,7 +95,6 @@ function setupVatState() {
     }
 }
 
-// Update UI and behavior of Receipt Switcher
 function updateReceiptModeUI() {
     if (!receiptModeOperator || !receiptModeClient) return;
 
@@ -116,13 +109,11 @@ function updateReceiptModeUI() {
     renderReceipt();
 }
 
-// Show the receipt variant selected by the switcher
 function renderReceipt() {
     if (!clientTextOutput) return;
     clientTextOutput.value = currentReceiptMode === 'client' ? lastClientReceipt : lastOperatorReceipt;
 }
 
-// Update UI and behavior of Rate Switcher
 function updateRateModeUI() {
     if (currentRateMode === 'nbu') {
         rateModeNbu.className = "px-2 py-0.5 rounded-md font-medium transition-all bg-brand-600 text-white shadow";
@@ -144,7 +135,6 @@ function updateRateModeUI() {
     }
 }
 
-// Fetch official USD rate from NBU API
 async function fetchOfficialUsdRate() {
     if (currentRateMode !== 'nbu') return;
     try {
@@ -160,7 +150,6 @@ async function fetchOfficialUsdRate() {
     }
 }
 
-// Save state to localStorage
 function saveState() {
     const state = {
         rateMode: currentRateMode,
@@ -190,7 +179,6 @@ function saveState() {
     localStorage.setItem('calc3dState', JSON.stringify(state));
 }
 
-// Load state from localStorage
 function loadState() {
     const saved = localStorage.getItem('calc3dState');
     if (saved) {
@@ -230,7 +218,6 @@ function loadState() {
     return false;
 }
 
-// Helper to create a color row element
 function createColorRow(name = "", weight = 0, price = 0) {
     const row = document.createElement('div');
     row.className = "color-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-950/40 p-3 rounded-xl border border-slate-800/80 relative";
@@ -275,13 +262,11 @@ function createColorRow(name = "", weight = 0, price = 0) {
     colorsContainer.appendChild(row);
 }
 
-// Main calculation logic
 function calculate() {
     const hrs = parseFloat(hoursInput.value) || 0;
     const mins = parseFloat(minutesInput.value) || 0;
     const totalHours = hrs + (mins / 60);
 
-    // Електроенергія
     const powerW = parseFloat(powerInput.value) || 0;
     const electricityPrice = parseFloat(electricityPriceInput.value) || 0;
     const powerKw = powerW / 1000;
@@ -289,13 +274,11 @@ function calculate() {
     const energyCost = energyKwh * electricityPrice;
     const energyPerHour = powerKw * electricityPrice;
 
-    // Оператор
     const operatorRateUsd = parseFloat(operatorRateUsdInput.value) || 0;
     const usdRate = parseFloat(usdRateInput.value) || 0;
     const operatorHourlyUah = operatorRateUsd * usdRate;
     const operatorCost = totalHours * operatorHourlyUah;
 
-    // Амортизація принтера
     const printerPrice = parseFloat(printerPriceInput.value) || 0;
     const printerLifeHours = parseFloat(printerLifeHoursInput.value) || 0;
     const depreciationPerHour = printerLifeHours > 0 ? printerPrice / printerLifeHours : 0;
@@ -328,9 +311,6 @@ function calculate() {
     const markupPercent = parseFloat(markupInput.value) || 0;
     const markupCost = subtotal * (markupPercent / 100);
 
-    // VAT Calculation (only when the law is in effect and checkbox is checked).
-    // ПДВ (20%) рахується виключно від вартості використаних матеріалів,
-    // що пропорційно розподіляє податок на катушку між клієнтами за їхню витрачену вагу в грамах.
     let vatCost = 0;
     const isVatApplied = isVatAvailable() && vatCheckbox && vatCheckbox.checked;
 
@@ -340,7 +320,6 @@ function calculate() {
 
     const grandTotal = subtotal + markupCost + vatCost;
 
-    // Update UI Displays
     hourlyEnergyCalc.textContent = `${energyPerHour.toFixed(2)} грн/год`;
     hourlyOperatorCalc.textContent = `${operatorHourlyUah.toFixed(2)} грн/год`;
     hourlyDepreciationCalc.textContent = `${depreciationPerHour.toFixed(2)} грн/год`;
@@ -389,7 +368,6 @@ function calculate() {
         timeStr = `${mins} хв (${totalHours.toFixed(2)} год)`;
     }
 
-    // Повний чек — для оператора
     let operatorReceipt = `--- РОЗРАХУНОК ВАРТОСТІ 3D-ДРУКУ ---\n`;
     operatorReceipt += `⏱ Час друку: ${timeStr}\n`;
     operatorReceipt += `⚡ Електроенергія: ${energyKwh.toFixed(2)} кВт·год х ${electricityPrice.toFixed(2)} грн/кВт·год = ${energyCost.toFixed(2)} грн\n`;
@@ -415,7 +393,6 @@ function calculate() {
     operatorReceipt += `-----------------------------------\n`;
     operatorReceipt += `💰 ЗАГАЛОМ ДО СПЛАТИ: ${Math.round(grandTotal)} грн`;
 
-    // Скорочений чек — лише час друку та підсумкова вартість
     let clientReceipt = `--- РОЗРАХУНОК ВАРТОСТІ 3D-ДРУКУ ---\n`;
     clientReceipt += `⏱ Час друку: ${timeStr}\n`;
     clientReceipt += `-----------------------------------\n`;
@@ -428,7 +405,6 @@ function calculate() {
     saveState();
 }
 
-// Reset to default values function
 function resetToDefaults() {
     localStorage.removeItem('calc3dState');
 
@@ -456,7 +432,6 @@ function resetToDefaults() {
     calculate();
 }
 
-// Copy to clipboard mechanism
 function copyToClipboard() {
     const copyText = document.getElementById("clientTextOutput");
     copyText.select();
@@ -483,7 +458,6 @@ function copyToClipboard() {
     }
 }
 
-// Attach event listeners to static inputs
 [hoursInput, minutesInput, powerInput, electricityPriceInput, operatorRateUsdInput, usdRateInput, printerPriceInput, printerLifeHoursInput, extraServicesInput, markupInput].forEach(input => {
     input.addEventListener('input', calculate);
 });
@@ -531,7 +505,6 @@ if (resetBtn) {
     resetBtn.addEventListener('click', resetToDefaults);
 }
 
-// Initial Setup on Load
 document.addEventListener('DOMContentLoaded', () => {
     setupVatState();
     const hasLoaded = loadState();

@@ -1,309 +1,174 @@
 <!DOCTYPE html>
-<html lang="uk" class="dark">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор 3D-друку</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen pb-12 transition-colors duration-200">
+<body id="top">
 
-    <!-- Header Navigation -->
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
-                    <i class="fa-solid font-bold fa-cube text-xl"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-lg leading-tight">3D Print Calc</h1>
-                    <p class="text-xs text-slate-400">Розрахунок вартості послуг 3D-друку</p>
-                </div>
+<header class="site-header">
+    <div class="wrap bar">
+        <a class="brand" href="#top"><span class="mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span>3D Print Calc</span></a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Меню"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <nav id="siteNav" class="site-nav"><a href="#time">Час друку</a><a href="#material">Матеріал</a><a href="#extra">Додатково</a><a href="#receipt">Готовий чек</a></nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero wrap">
+        <div class="hero-text">
+            <h1>Розрахунок вартості послуг 3D-друку</h1>
+            <p>Час друку, електроенергія, робота оператора, амортизація принтера та матеріал в одному розрахунку з готовим чеком.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="#time">Розрахувати</a>
+                <a class="btn btn-secondary" href="#receipt">Готовий чек</a>
             </div>
         </div>
-    </header>
+        <div class="hero-visual"><svg viewBox="0 0 560 520" role="img" aria-label="Модель, що друкується шар за шаром на столі 3D-принтера">
+<path d="M70 396H490L550 486H10Z" fill="#fff" stroke="#d6d6d6"/>
+<g stroke="#e5e5e5" fill="none"><path d="M70 396L10 486" /><path d="M112 396L64 486" /><path d="M154 396L118 486" /><path d="M196 396L172 486" /><path d="M238 396L226 486" /><path d="M280 396L280 486" /><path d="M322 396L334 486" /><path d="M364 396L388 486" /><path d="M406 396L442 486" /><path d="M448 396L496 486" /><path d="M490 396L550 486" /><path d="M55 418.5H505"/><path d="M40 441.0H520"/><path d="M25 463.5H535"/></g>
+<path d="M10 486H550V500H10Z" fill="#d6d6d6"/>
+<ellipse cx="280" cy="438" rx="132" ry="34" fill="#000" opacity=".08"/>
+<path d="M179.6 432.0a100.4 30.1 0 0 0 200.8 0v-5.4a100.4 30.1 0 0 0 -200.8 0z" fill="#262626"/><path d="M179.6 432.0a100.4 30.1 0 0 0 200.8 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M176.8 426.6a103.2 30.9 0 0 0 206.3 0v-5.4a103.2 30.9 0 0 0 -206.3 0z" fill="#1c1c1c"/><path d="M176.8 426.6a103.2 30.9 0 0 0 206.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M174.2 421.2a105.8 31.7 0 0 0 211.6 0v-5.4a105.8 31.7 0 0 0 -211.6 0z" fill="#262626"/><path d="M174.2 421.2a105.8 31.7 0 0 0 211.6 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M171.7 415.8a108.3 32.5 0 0 0 216.6 0v-5.4a108.3 32.5 0 0 0 -216.6 0z" fill="#1c1c1c"/><path d="M171.7 415.8a108.3 32.5 0 0 0 216.6 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M169.3 410.4a110.7 33.2 0 0 0 221.3 0v-5.4a110.7 33.2 0 0 0 -221.3 0z" fill="#262626"/><path d="M169.3 410.4a110.7 33.2 0 0 0 221.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M167.2 405.0a112.8 33.9 0 0 0 225.7 0v-5.4a112.8 33.9 0 0 0 -225.7 0z" fill="#1c1c1c"/><path d="M167.2 405.0a112.8 33.9 0 0 0 225.7 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M165.2 399.6a114.8 34.4 0 0 0 229.6 0v-5.4a114.8 34.4 0 0 0 -229.6 0z" fill="#262626"/><path d="M165.2 399.6a114.8 34.4 0 0 0 229.6 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M163.5 394.2a116.5 35.0 0 0 0 233.1 0v-5.4a116.5 35.0 0 0 0 -233.1 0z" fill="#1c1c1c"/><path d="M163.5 394.2a116.5 35.0 0 0 0 233.1 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M162.0 388.8a118.0 35.4 0 0 0 236.1 0v-5.4a118.0 35.4 0 0 0 -236.1 0z" fill="#262626"/><path d="M162.0 388.8a118.0 35.4 0 0 0 236.1 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M160.7 383.4a119.3 35.8 0 0 0 238.5 0v-5.4a119.3 35.8 0 0 0 -238.5 0z" fill="#1c1c1c"/><path d="M160.7 383.4a119.3 35.8 0 0 0 238.5 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M159.8 378.0a120.2 36.1 0 0 0 240.4 0v-5.4a120.2 36.1 0 0 0 -240.4 0z" fill="#262626"/><path d="M159.8 378.0a120.2 36.1 0 0 0 240.4 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M159.1 372.6a120.9 36.3 0 0 0 241.8 0v-5.4a120.9 36.3 0 0 0 -241.8 0z" fill="#1c1c1c"/><path d="M159.1 372.6a120.9 36.3 0 0 0 241.8 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M158.8 367.2a121.2 36.4 0 0 0 242.5 0v-5.4a121.2 36.4 0 0 0 -242.5 0z" fill="#262626"/><path d="M158.8 367.2a121.2 36.4 0 0 0 242.5 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M158.7 361.8a121.3 36.4 0 0 0 242.6 0v-5.4a121.3 36.4 0 0 0 -242.6 0z" fill="#1c1c1c"/><path d="M158.7 361.8a121.3 36.4 0 0 0 242.6 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M158.9 356.4a121.1 36.3 0 0 0 242.1 0v-5.4a121.1 36.3 0 0 0 -242.1 0z" fill="#262626"/><path d="M158.9 356.4a121.1 36.3 0 0 0 242.1 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M159.5 351.0a120.5 36.1 0 0 0 241.0 0v-5.4a120.5 36.1 0 0 0 -241.0 0z" fill="#1c1c1c"/><path d="M159.5 351.0a120.5 36.1 0 0 0 241.0 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M160.4 345.6a119.6 35.9 0 0 0 239.3 0v-5.4a119.6 35.9 0 0 0 -239.3 0z" fill="#262626"/><path d="M160.4 345.6a119.6 35.9 0 0 0 239.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M161.5 340.2a118.5 35.5 0 0 0 236.9 0v-5.4a118.5 35.5 0 0 0 -236.9 0z" fill="#1c1c1c"/><path d="M161.5 340.2a118.5 35.5 0 0 0 236.9 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M163.0 334.8a117.0 35.1 0 0 0 234.0 0v-5.4a117.0 35.1 0 0 0 -234.0 0z" fill="#262626"/><path d="M163.0 334.8a117.0 35.1 0 0 0 234.0 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M164.8 329.4a115.2 34.6 0 0 0 230.5 0v-5.4a115.2 34.6 0 0 0 -230.5 0z" fill="#1c1c1c"/><path d="M164.8 329.4a115.2 34.6 0 0 0 230.5 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M166.8 324.0a113.2 34.0 0 0 0 226.4 0v-5.4a113.2 34.0 0 0 0 -226.4 0z" fill="#262626"/><path d="M166.8 324.0a113.2 34.0 0 0 0 226.4 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M169.1 318.6a110.9 33.3 0 0 0 221.9 0v-5.4a110.9 33.3 0 0 0 -221.9 0z" fill="#1c1c1c"/><path d="M169.1 318.6a110.9 33.3 0 0 0 221.9 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M171.6 313.2a108.4 32.5 0 0 0 216.8 0v-5.4a108.4 32.5 0 0 0 -216.8 0z" fill="#262626"/><path d="M171.6 313.2a108.4 32.5 0 0 0 216.8 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M174.3 307.8a105.7 31.7 0 0 0 211.3 0v-5.4a105.7 31.7 0 0 0 -211.3 0z" fill="#1c1c1c"/><path d="M174.3 307.8a105.7 31.7 0 0 0 211.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M177.3 302.4a102.7 30.8 0 0 0 205.5 0v-5.4a102.7 30.8 0 0 0 -205.5 0z" fill="#262626"/><path d="M177.3 302.4a102.7 30.8 0 0 0 205.5 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M180.4 297.0a99.6 29.9 0 0 0 199.2 0v-5.4a99.6 29.9 0 0 0 -199.2 0z" fill="#1c1c1c"/><path d="M180.4 297.0a99.6 29.9 0 0 0 199.2 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M183.7 291.6a96.3 28.9 0 0 0 192.7 0v-5.4a96.3 28.9 0 0 0 -192.7 0z" fill="#262626"/><path d="M183.7 291.6a96.3 28.9 0 0 0 192.7 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M187.0 286.2a93.0 27.9 0 0 0 185.9 0v-5.4a93.0 27.9 0 0 0 -185.9 0z" fill="#1c1c1c"/><path d="M187.0 286.2a93.0 27.9 0 0 0 185.9 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M190.5 280.8a89.5 26.8 0 0 0 179.0 0v-5.4a89.5 26.8 0 0 0 -179.0 0z" fill="#262626"/><path d="M190.5 280.8a89.5 26.8 0 0 0 179.0 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M194.1 275.4a85.9 25.8 0 0 0 171.9 0v-5.4a85.9 25.8 0 0 0 -171.9 0z" fill="#1c1c1c"/><path d="M194.1 275.4a85.9 25.8 0 0 0 171.9 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M197.7 270.0a82.3 24.7 0 0 0 164.7 0v-5.4a82.3 24.7 0 0 0 -164.7 0z" fill="#262626"/><path d="M197.7 270.0a82.3 24.7 0 0 0 164.7 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M201.3 264.6a78.7 23.6 0 0 0 157.5 0v-5.4a78.7 23.6 0 0 0 -157.5 0z" fill="#1c1c1c"/><path d="M201.3 264.6a78.7 23.6 0 0 0 157.5 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M204.8 259.2a75.2 22.5 0 0 0 150.3 0v-5.4a75.2 22.5 0 0 0 -150.3 0z" fill="#262626"/><path d="M204.8 259.2a75.2 22.5 0 0 0 150.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M208.4 253.8a71.6 21.5 0 0 0 143.3 0v-5.4a71.6 21.5 0 0 0 -143.3 0z" fill="#1c1c1c"/><path d="M208.4 253.8a71.6 21.5 0 0 0 143.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M211.8 248.4a68.2 20.5 0 0 0 136.4 0v-5.4a68.2 20.5 0 0 0 -136.4 0z" fill="#262626"/><path d="M211.8 248.4a68.2 20.5 0 0 0 136.4 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M215.1 243.0a64.9 19.5 0 0 0 129.7 0v-5.4a64.9 19.5 0 0 0 -129.7 0z" fill="#1c1c1c"/><path d="M215.1 243.0a64.9 19.5 0 0 0 129.7 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M218.4 237.6a61.6 18.5 0 0 0 123.3 0v-5.4a61.6 18.5 0 0 0 -123.3 0z" fill="#262626"/><path d="M218.4 237.6a61.6 18.5 0 0 0 123.3 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M221.4 232.2a58.6 17.6 0 0 0 117.2 0v-5.4a58.6 17.6 0 0 0 -117.2 0z" fill="#1c1c1c"/><path d="M221.4 232.2a58.6 17.6 0 0 0 117.2 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M224.3 226.8a55.7 16.7 0 0 0 111.5 0v-5.4a55.7 16.7 0 0 0 -111.5 0z" fill="#262626"/><path d="M224.3 226.8a55.7 16.7 0 0 0 111.5 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M226.9 221.4a53.1 15.9 0 0 0 106.2 0v-5.4a53.1 15.9 0 0 0 -106.2 0z" fill="#1c1c1c"/><path d="M226.9 221.4a53.1 15.9 0 0 0 106.2 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M229.3 216.0a50.7 15.2 0 0 0 101.4 0v-5.4a50.7 15.2 0 0 0 -101.4 0z" fill="#262626"/><path d="M229.3 216.0a50.7 15.2 0 0 0 101.4 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M231.5 210.6a48.5 14.6 0 0 0 97.0 0v-5.4a48.5 14.6 0 0 0 -97.0 0z" fill="#1c1c1c"/><path d="M231.5 210.6a48.5 14.6 0 0 0 97.0 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M233.4 205.2a46.6 14.0 0 0 0 93.2 0v-5.4a46.6 14.0 0 0 0 -93.2 0z" fill="#262626"/><path d="M233.4 205.2a46.6 14.0 0 0 0 93.2 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M235.0 199.8a45.0 13.5 0 0 0 89.9 0v-5.4a45.0 13.5 0 0 0 -89.9 0z" fill="#1c1c1c"/><path d="M235.0 199.8a45.0 13.5 0 0 0 89.9 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M236.4 194.4a43.6 13.1 0 0 0 87.2 0v-5.4a43.6 13.1 0 0 0 -87.2 0z" fill="#262626"/><path d="M236.4 194.4a43.6 13.1 0 0 0 87.2 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M237.4 189.0a42.6 12.8 0 0 0 85.2 0v-5.4a42.6 12.8 0 0 0 -85.2 0z" fill="#1c1c1c"/><path d="M237.4 189.0a42.6 12.8 0 0 0 85.2 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M238.2 183.6a41.8 12.6 0 0 0 83.7 0v-5.4a41.8 12.6 0 0 0 -83.7 0z" fill="#262626"/><path d="M238.2 183.6a41.8 12.6 0 0 0 83.7 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M238.6 178.2a41.4 12.4 0 0 0 82.8 0v-5.4a41.4 12.4 0 0 0 -82.8 0z" fill="#1c1c1c"/><path d="M238.6 178.2a41.4 12.4 0 0 0 82.8 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M238.7 172.8a41.3 12.4 0 0 0 82.6 0v-5.4a41.3 12.4 0 0 0 -82.6 0z" fill="#262626"/><path d="M238.7 172.8a41.3 12.4 0 0 0 82.6 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M238.5 167.4a41.5 12.4 0 0 0 83.0 0v-5.4a41.5 12.4 0 0 0 -83.0 0z" fill="#1c1c1c"/><path d="M238.5 167.4a41.5 12.4 0 0 0 83.0 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M238.0 162.0a42.0 12.6 0 0 0 84.0 0v-5.4a42.0 12.6 0 0 0 -84.0 0z" fill="#262626"/><path d="M238.0 162.0a42.0 12.6 0 0 0 84.0 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/><path d="M237.2 156.6a42.8 12.8 0 0 0 85.6 0v-5.4a42.8 12.8 0 0 0 -85.6 0z" fill="#00AE42"/><path d="M237.2 156.6a42.8 12.8 0 0 0 85.6 0" fill="none" stroke="#4a4a4a" stroke-width=".8"/>
+<ellipse cx="280" cy="151.2" rx="42.8" ry="12.8" fill="#111" stroke="#00AE42" stroke-width="5"/>
+<g transform="translate(322.8 151.2)">
+<path d="M0 -3L-9 -18H9Z" fill="#777"/><rect x="-16" y="-34" width="32" height="16" rx="3" fill="#000"/>
+<rect x="-34" y="-96" width="68" height="62" rx="10" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="-20" y="-52" width="40" height="5" rx="2.5" fill="#00AE42"/>
+<path d="M0 -96C0 -150 70 -120 80 -140" fill="none" stroke="#00AE42" stroke-width="4"/>
+</g>
+</svg></div>
+    </section>
 
-    <!-- Main Container -->
-    <main class="max-w-6xl mx-auto px-4 py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            <!-- LEFT COLUMN: Form Inputs -->
-            <div class="lg:col-span-7 space-y-6">
-                
-                <!-- Card 1: Час друку та витрати за годину -->
-                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl">
-                    <h2 class="text-base font-semibold text-slate-200 mb-4 flex items-center gap-2">
-                        <i class="fa-regular fa-clock text-brand-500"></i>
-                        Час друку та витрати за годину
-                    </h2>
-                    
-                    <div class="grid grid-cols-2 gap-4 mb-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Години</label>
-                            <input type="number" id="hoursInput" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Хвилини</label>
-                            <input type="number" id="minutesInput" min="0" max="59" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                        </div>
+    <div class="calculator">
+        <div class="wrap calc-grid">
+            <div class="forms">
+                <section class="card" id="time">
+                    <h2>Час друку та витрати за годину</h2>
+                    <div class="fields two keep">
+                        <div class="field"><label for="hoursInput">Години</label><div class="control"><input type="number" id="hoursInput" min="0" value="0"></div></div>
+                        <div class="field"><label for="minutesInput">Хвилини</label><div class="control"><input type="number" id="minutesInput" min="0" max="59" value="0"></div></div>
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Потужність принтера (Вт)</label>
-                            <div class="relative">
-                                <input type="number" id="powerInput" min="0" step="1" value="200" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-12 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">Вт</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Ціна електроенергії (грн/кВт·год)</label>
-                            <div class="relative">
-                                <input type="number" id="electricityPriceInput" min="0" step="0.01" value="4.32" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-12 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">грн</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Ставка оператора ($/год)</label>
-                            <div class="relative">
-                                <input type="number" id="operatorRateUsdInput" step="0.1" min="0" value="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-8 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">$</span>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between items-center mb-1">
-                                <label class="block text-xs font-medium text-slate-400">Курс долара (грн/$)</label>
-                                <!-- Свіч / Повзунок -->
-                                <div class="bg-slate-950 p-0.5 rounded-lg border border-slate-800 flex items-center text-[10px]">
-                                    <button type="button" id="rateModeManual" class="px-2 py-0.5 rounded-md font-medium transition-all text-slate-400">Ручний</button>
-                                    <button type="button" id="rateModeNbu" class="px-2 py-0.5 rounded-md font-medium transition-all text-slate-400">НБУ</button>
+                    <div class="fields two">
+                        <div class="field"><label for="powerInput">Потужність принтера (Вт)</label><div class="control"><input type="number" id="powerInput" min="0" step="1" value="200"><span class="unit">Вт</span></div></div>
+                        <div class="field"><label for="electricityPriceInput">Ціна електроенергії (грн/кВт·год)</label><div class="control"><input type="number" id="electricityPriceInput" min="0" step="0.01" value="4.32"><span class="unit">грн</span></div></div>
+                        <div class="field"><label for="operatorRateUsdInput">Ставка оператора ($/год)</label><div class="control"><input type="number" id="operatorRateUsdInput" step="0.1" min="0" value="2"><span class="unit">$</span></div></div>
+                        <div class="field">
+                            <label for="usdRateInput">Курс долара (грн/$)</label>
+                            <div class="control"><input type="number" id="usdRateInput" step="0.1" value="0"><span class="unit">грн</span></div>
+                            <div class="switch" role="group" aria-label="Джерело курсу">
+                                    <button type="button" id="rateModeManual">Ручний</button>
+                                    <button type="button" id="rateModeNbu">НБУ</button>
                                 </div>
-                            </div>
-                            <div class="relative">
-                                <input type="number" id="usdRateInput" step="0.1" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-12 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">грн</span>
-                            </div>
                         </div>
+                        <div class="field"><label for="printerPriceInput">Ціна принтера (грн)</label><div class="control"><input type="number" id="printerPriceInput" min="0" step="100" value="15000"><span class="unit">грн</span></div></div>
+                        <div class="field"><label for="printerLifeHoursInput">Ресурс принтера (год)</label><div class="control"><input type="number" id="printerLifeHoursInput" min="1" step="100" value="5000"><span class="unit">год</span></div></div>
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Ціна принтера (грн)</label>
-                            <div class="relative">
-                                <input type="number" id="printerPriceInput" min="0" step="100" value="15000" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-12 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">грн</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Ресурс принтера (год)</label>
-                            <div class="relative">
-                                <input type="number" id="printerLifeHoursInput" min="1" step="100" value="5000" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-12 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">год</span>
-                            </div>
-                        </div>
+                    <div class="hourly">
+                        <div class="line "><span>Електроенергія:</span><strong id="hourlyEnergyCalc">0.00 грн/год</strong></div>
+                        <div class="line "><span>Оператор:</span><strong id="hourlyOperatorCalc">0.00 грн/год</strong></div>
+                        <div class="line "><span>Амортизація принтера:</span><strong id="hourlyDepreciationCalc">0.00 грн/год</strong></div>
+                        <div class="line total-line"><span>Разом за годину:</span><strong id="hourlyRateUahCalc">0.00 грн/год</strong></div>
                     </div>
+                </section>
 
-                    <div class="mt-4 p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 text-xs text-slate-400 space-y-1.5">
-                        <div class="flex justify-between items-center">
-                            <span>Електроенергія:</span>
-                            <span class="font-semibold text-slate-200" id="hourlyEnergyCalc">0.00 грн/год</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span>Оператор:</span>
-                            <span class="font-semibold text-slate-200" id="hourlyOperatorCalc">0.00 грн/год</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span>Амортизація принтера:</span>
-                            <span class="font-semibold text-slate-200" id="hourlyDepreciationCalc">0.00 грн/год</span>
-                        </div>
-                        <div class="flex justify-between items-center pt-1.5 border-t border-slate-800/80">
-                            <span class="text-slate-300">Разом за годину:</span>
-                            <span class="font-semibold text-brand-400" id="hourlyRateUahCalc">0.00 грн/год</span>
-                        </div>
+                <section class="card" id="material">
+                    <h2>Витрати матеріалу</h2>
+                    <p class="sub">Кольори / пластики</p>
+                    <div id="colorsContainer"></div>
+                    <button type="button" id="addColorBtn" class="btn btn-secondary btn-block"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Додати</span></button>
+                </section>
+
+                <section class="card" id="extra">
+                    <h2>Додатково</h2>
+                    <div class="fields two">
+                        <div class="field"><label for="extraServicesInput">Пост-обробка / Моделювання</label><div class="control"><input type="number" id="extraServicesInput" min="0" value="0"><span class="unit">грн</span></div></div>
+                        <div class="field"><label for="markupInput">Націнка / Знижка (%)</label><div class="control"><input type="number" id="markupInput" value="0"><span class="unit">%</span></div></div>
                     </div>
-                </div>
-
-                <!-- Card 2: Матеріал та Катушка -->
-                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl">
-                    <h2 class="text-base font-semibold text-slate-200 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-weight-hanging text-brand-500"></i>
-                        Витрати матеріалу
-                    </h2>
-
-                    <!-- Динамічний список кольорів основного пластику -->
-                    <div class="text-xs font-semibold text-brand-400 uppercase tracking-wider mb-3">кольори / пластики</div>
-                    <div id="colorsContainer" class="space-y-3 mb-3">
-                        <!-- Рядки кольорів генеруються динамічно -->
-                    </div>
-
-                    <button type="button" id="addColorBtn" class="w-full py-2 px-4 bg-slate-800 hover:bg-slate-700 text-brand-400 text-xs font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-2 transition-all">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Додати</span>
-                    </button>
-                </div>
-
-                <!-- Card 3: Додаткові послуги та Націнка -->
-                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl">
-                    <h2 class="text-base font-semibold text-slate-200 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-sliders text-brand-500"></i>
-                        Додатково
-                    </h2>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Пост-обробка / Моделювання</label>
-                            <div class="relative">
-                                <input type="number" id="extraServicesInput" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-10 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">грн</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-400 mb-1">Націнка / Знижка (%)</label>
-                            <div class="relative">
-                                <input type="number" id="markupInput" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-3 pr-8 py-2.5 text-slate-100 font-semibold focus:outline-none focus:border-brand-500 transition-colors">
-                                <span class="absolute right-3 top-2.5 text-slate-500 text-sm">%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Чекбокс ПДВ -->
-                    <div class="pt-3 border-t border-slate-800">
-                        <label id="vatLabel" class="flex items-center gap-2.5 select-none transition-opacity">
-                            <input type="checkbox" id="vatCheckbox" class="w-4 h-4 rounded bg-slate-950 border-slate-800 text-brand-500 focus:ring-0">
-                            <span class="text-xs text-slate-300">Нарахувати +20% ПДВ дякуючи закону №16051-1 (доступно з 1 липня 2027 року)</span>
-                        </label>
-                    </div>
-                </div>
-
+                    <label id="vatLabel" class="check">
+                        <input type="checkbox" id="vatCheckbox">
+                        <span>Нарахувати +20% ПДВ дякуючи закону №16051-1 (доступно з 1 липня 2027 року)</span>
+                    </label>
+                </section>
             </div>
 
-            <!-- RIGHT COLUMN: Calculation Summary & Client Text -->
-            <div class="lg:col-span-5 space-y-6">
-                
-                <!-- Main Price Card -->
-                <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950/40 rounded-2xl p-6 border border-brand-500/30 shadow-2xl relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/5 rounded-full blur-2xl pointer-events-none"></div>
-
-                    <span class="text-xs font-semibold text-brand-400 uppercase tracking-wider">Підсумкова вартість</span>
-                    <div class="mt-2 flex items-baseline gap-2">
-                        <span class="text-4xl font-extrabold text-white tracking-tight" id="totalPriceDisplay">0</span>
-                        <span class="text-xl font-bold text-brand-400">грн</span>
-                    </div>
-
-                    <hr class="border-slate-800 my-4">
-
-                    <!-- Breakdown breakdown -->
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-400">
-                            <span>Електроенергія (<span id="summaryEnergyKwh">0.00 кВт·год</span>):</span>
-                            <span class="font-medium text-slate-200" id="summaryEnergyCost">0.00 грн</span>
-                        </div>
-                        <div class="flex justify-between text-slate-400">
-                            <span>Оператор (<span id="summaryOperatorHours">0.00 год</span>):</span>
-                            <span class="font-medium text-slate-200" id="summaryOperatorCost">0.00 грн</span>
-                        </div>
-                        <div class="flex justify-between text-slate-400">
-                            <span>Амортизація принтера:</span>
-                            <span class="font-medium text-slate-200" id="summaryDepreciationCost">0.00 грн</span>
-                        </div>
-                        <div class="flex justify-between text-slate-400">
-                            <span>Матеріал осн. (<span id="summaryWeightText">0 г</span>):</span>
-                            <span class="font-medium text-slate-200" id="summaryFilamentCost">0.00 грн</span>
-                        </div>
-                        <div id="summaryExtraRow" class="flex justify-between text-slate-400 hidden">
-                            <span>Дод. послуги:</span>
-                            <span class="font-medium text-slate-200" id="summaryExtraCost">0.00 грн</span>
-                        </div>
-                        <div id="summaryMarkupRow" class="flex justify-between text-slate-400 hidden">
-                            <span>Націнка / Знижка:</span>
-                            <span class="font-medium text-slate-200" id="summaryMarkupCost">0.00 грн</span>
-                        </div>
-                        <div id="summaryVatRow" class="flex justify-between text-slate-400 hidden">
-                            <span>ПДВ (20%):</span>
-                            <span class="font-medium text-slate-200" id="summaryVatCost">0.00 грн</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-4 pt-3 border-t border-slate-800/80 flex justify-between items-center text-xs text-slate-400">
-                        <span>Орієнтовний прибуток:</span>
-                        <span class="font-semibold text-emerald-400" id="estimatedProfit">~0 грн</span>
-                    </div>
+            <aside class="summary card" aria-labelledby="summaryTitle">
+                <h2 id="summaryTitle">Підсумкова вартість</h2>
+                <p class="price"><span id="totalPriceDisplay">0</span> <small>грн</small></p>
+                <div class="breakdown">
+                    <div class="line "><span>Електроенергія (<span id="summaryEnergyKwh">0.00 кВт·год</span>):</span><strong id="summaryEnergyCost">0.00 грн</strong></div>
+                    <div class="line "><span>Оператор (<span id="summaryOperatorHours">0.00 год</span>):</span><strong id="summaryOperatorCost">0.00 грн</strong></div>
+                    <div class="line "><span>Амортизація принтера:</span><strong id="summaryDepreciationCost">0.00 грн</strong></div>
+                    <div class="line "><span>Матеріал осн. (<span id="summaryWeightText">0 г</span>):</span><strong id="summaryFilamentCost">0.00 грн</strong></div>
+                    <div id="summaryExtraRow" class="line hidden"><span>Дод. послуги:</span><strong id="summaryExtraCost">0.00 грн</strong></div>
+                    <div id="summaryMarkupRow" class="line hidden"><span>Націнка / Знижка:</span><strong id="summaryMarkupCost">0.00 грн</strong></div>
+                    <div id="summaryVatRow" class="line hidden"><span>ПДВ (20%):</span><strong id="summaryVatCost">0.00 грн</strong></div>
                 </div>
-
-                <!-- Client Message Box Container -->
-                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-3 gap-2">
-                            <h3 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
-                                <i class="fa-regular fa-paper-plane text-brand-500"></i>
-                                Готовий чек
-                            </h3>
-                            <!-- Перемикач отримувача чека -->
-                            <div class="bg-slate-950 p-0.5 rounded-lg border border-slate-800 flex items-center text-[10px]">
-                                <button type="button" id="receiptModeOperator" class="px-2 py-0.5 rounded-md font-medium transition-all text-slate-400">Оператору</button>
-                                <button type="button" id="receiptModeClient" class="px-2 py-0.5 rounded-md font-medium transition-all text-slate-400">Клієнту</button>
-                            </div>
-                        </div>
-
-                        <!-- Monospaced Copyable Box -->
-                        <div class="relative group">
-                            <textarea id="clientTextOutput" readonly rows="9" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 mono-font focus:outline-none focus:border-brand-500/50 resize-none leading-relaxed transition-all"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="mt-4 space-y-2">
-                        <button id="copyBtn" class="w-full bg-brand-600 hover:bg-brand-500 active:bg-brand-700 text-white font-medium py-3 px-4 rounded-xl shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-regular fa-copy"></i>
-                            <span id="copyBtnText">Скопіювати</span>
-                        </button>
-                        <button id="resetBtn" class="w-full bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-slate-300 font-medium py-2.5 px-4 rounded-xl border border-slate-700 flex items-center justify-center gap-2 transition-all text-xs">
-                            <i class="fa-solid fa-rotate-right"></i>
-                            <span>Скинути до стандартних</span>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
+                <div class="line profit"><span>Орієнтовний прибуток:</span><strong id="estimatedProfit">~0 грн</strong></div>
+                <a class="btn btn-primary btn-block" href="#receipt">Готовий чек</a>
+            </aside>
         </div>
-    </main>
-
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-emerald-600 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-3">
-        <i class="fa-solid fa-circle-check text-sm"></i>
-        <span>Текст розрахунку скопійовано в буфер обміну!</span>
     </div>
 
-    <!-- Custom Script -->
-    <script src="script.js"></script>
+    <section class="receipt wrap" id="receipt">
+        <div class="receipt-intro">
+            <h2>Готовий чек</h2>
+            <p>Оператору — повна деталізація витрат. Клієнту — лише час друку та сума до сплати.</p>
+            <div class="switch switch-large" role="group" aria-label="Отримувач чека">
+                <button type="button" id="receiptModeOperator">Оператору</button>
+                <button type="button" id="receiptModeClient">Клієнту</button>
+            </div>
+        </div>
+        <div class="receipt-body">
+            <textarea id="clientTextOutput" readonly rows="12" aria-label="Текст чека"></textarea>
+            <div class="actions">
+                <button type="button" id="copyBtn" class="btn btn-primary"><i class="fa-regular fa-copy" aria-hidden="true"></i><span id="copyBtnText">Скопіювати</span></button>
+                <button type="button" id="resetBtn" class="btn btn-secondary"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span>Скинути до стандартних</span></button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap foot">
+        <div><a class="brand" href="#top"><span class="mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span>3D Print Calc</span></a><p>Розрахунок вартості послуг 3D-друку</p></div>
+        <nav aria-label="Розділи"><a href="#time">Час друку</a><a href="#material">Матеріал</a><a href="#extra">Додатково</a><a href="#receipt">Готовий чек</a></nav>
+    </div>
+</footer>
+
+<div id="toast" class="opacity-0 pointer-events-none translate-y-3" role="status">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span>Текст розрахунку скопійовано в буфер обміну!</span>
+</div>
+
+<script src="script.js"></script>
+<script>
+(() => {
+    const btn = document.getElementById('menuBtn');
+    const nav = document.getElementById('siteNav');
+    const setOpen = open => {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+    };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+    const links = [...nav.querySelectorAll('a')];
+    const mark = () => {
+        let current = null;
+        links.forEach(a => {
+            if (document.querySelector(a.hash).getBoundingClientRect().top < window.innerHeight * 0.4) current = a;
+        });
+        links.forEach(a => a.classList.toggle('active', a === current));
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+})();
+</script>
 </body>
 </html>
