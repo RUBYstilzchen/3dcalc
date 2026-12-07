@@ -516,7 +516,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setupVatState();
     const hasLoaded = loadState();
     if (!hasLoaded) {
-        createColorRow("", 0, 0);
+        hoursInput.value = DEFAULTS.hours;
+        minutesInput.value = DEFAULTS.minutes;
+        createColorRow(DEFAULT_COLOR.name, DEFAULT_COLOR.weight, DEFAULT_COLOR.price);
     }
     updateRateModeUI();
     updateReceiptModeUI();
